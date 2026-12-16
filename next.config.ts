@@ -12,11 +12,11 @@ const isDev = process.env.NODE_ENV === "development";
 // In dev we additionally allow 'unsafe-eval' and ws: for React refresh / HMR.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
+  "img-src 'self' blob: data: https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com${isDev ? " ws:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -48,6 +48,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Remove the `X-Powered-By: Next.js` fingerprint header.
   poweredByHeader: false,
+  // A versão de teste (/posicionamento2) virou a oficial em /posicionamento.
+  async redirects() {
+    return [{ source: "/posicionamento2", destination: "/posicionamento", permanent: false }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

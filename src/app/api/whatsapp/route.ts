@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
+import { recordWhatsappClick } from "@/lib/stats";
 import { WHATSAPP_NUMBERS, WHATSAPP_MESSAGE, whatsappUrl } from "@/lib/site";
 
 // Always run at request time — the counter must increment on every click.
@@ -74,6 +75,7 @@ export async function GET(request: NextRequest) {
   const message =
     raw && raw.length > 0 ? raw.slice(0, MAX_MESSAGE_LEN) : WHATSAPP_MESSAGE;
 
+  await recordWhatsappClick().catch(() => {});
   const index = await nextNumberIndex();
   const number = WHATSAPP_NUMBERS[index];
 

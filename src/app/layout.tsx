@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { CookieConsent } from "@/components/ui/CookieConsent";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -71,8 +71,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={`${spaceGrotesk.variable} ${inter.variable}`}>
-      <body>{children}</body>
-      <GoogleAnalytics gaId="G-GL3K29FYJQ" />
+      <body suppressHydrationWarning>
+        {children}
+        <CookieConsent />
+      </body>
     </html>
   );
 }

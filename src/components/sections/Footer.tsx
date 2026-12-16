@@ -1,7 +1,9 @@
 "use client";
 
 import { MessageCircle, Camera, Mail } from "lucide-react";
+import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
+import { CookieSettingsButton } from "@/components/ui/CookieConsent";
 import { NAV_LINKS, SOCIAL, whatsappLink } from "@/lib/site";
 
 export function Footer() {
@@ -80,7 +82,13 @@ export function Footer() {
 
         {/* Linha inferior */}
         <div className="mt-16 flex flex-col justify-between gap-4 border-t border-line pt-8 text-xs text-muted/70 md:flex-row">
-          <span>© {year} GenMek. Todos os direitos reservados.</span>
+          <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            © {year} GenMek. Todos os direitos reservados.
+            <Link href="/politica-de-privacidade" className="transition-colors hover:text-ink">
+              Política de Privacidade e Cookies
+            </Link>
+            <CookieSettingsButton className="transition-colors hover:text-ink" />
+          </span>
           <span className="font-display tracking-tight">
             Construindo a próxima fase do seu negócio.
           </span>

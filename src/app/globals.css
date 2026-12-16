@@ -160,3 +160,16 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Estrelas do hero: animação em CSS (barata para o navegador, sem JavaScript). */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.9; }
+}
+.twinkle {
+  opacity: 0.2;
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .twinkle { animation: none; }
+}
