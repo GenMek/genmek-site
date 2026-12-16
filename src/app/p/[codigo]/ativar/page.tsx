@@ -27,7 +27,7 @@ export default async function Ativar({
     return (
       <div className="space-y-4 pt-8 text-center">
         <p className="text-xl font-bold">✅ Plaquinha {codigo} ativada para {placa.cliente}</p>
-        <a href={placa.destino} target="_blank" rel="noopener noreferrer" className="block w-full rounded-xl bg-black px-4 py-3 font-semibold text-white">
+        <a href={placa.destino} target="_blank" rel="noopener noreferrer" className="block w-full rounded-xl bg-white px-4 py-3 font-semibold text-black">
           Testar agora
         </a>
         <Link href="/p/admin" className={btn2Cls}>Ver todas as plaquinhas</Link>
@@ -39,7 +39,7 @@ export default async function Ativar({
     <div className="space-y-8">
       <h1 className="text-2xl font-bold">Ativar plaquinha {codigo}</h1>
       {placa?.destino && (
-        <p className="rounded-xl bg-black/5 p-3 text-sm">
+        <p className="rounded-xl bg-white/10 p-3 text-sm">
           Já ativada para <b>{placa.cliente}</b>. Salvar de novo substitui o cliente.
         </p>
       )}

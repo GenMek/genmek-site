@@ -25,7 +25,7 @@ export default async function Admin() {
         </form>
       </div>
       {dados.map(({ codigo, cor, d }) => (
-        <div key={codigo} className="space-y-2 rounded-xl border border-black/20 p-3">
+        <div key={codigo} className="space-y-2 rounded-xl border border-white/25 p-3">
           <div className="flex justify-between">
             <b>{codigo} <span className="font-normal opacity-60">({cor})</span></b>
             <span className="text-sm">{d?.destino ? d.cliente : "livre"}</span>

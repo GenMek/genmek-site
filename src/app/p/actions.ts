@@ -16,7 +16,7 @@ import {
   sessaoValida,
 } from "@/lib/placas";
 
-export type Estado = { erro?: string; resultados?: Resultado[]; q?: string } | undefined;
+export type Estado = { erro?: string; cliente?: string; link?: string; resultados?: Resultado[]; q?: string } | undefined;
 export type Resultado = { id: string; nome: string; endereco: string };
 
 async function exigirAdmin() {
@@ -42,7 +42,10 @@ export async function loginAction(_: Estado, fd: FormData): Promise<Estado> {
     path: "/p",
     maxAge: SESSION_SECONDS,
   });
-  redirect(nextSeguro(String(fd.get("next") ?? "")));
+  // /p/CODIGO é um route handler (só GET): vai direto para a tela de ativação.
+  const destino = nextSeguro(String(fd.get("next") ?? ""));
+  const m = destino.match(/^\/p\/([A-Za-z0-9]{6})$/);
+  redirect(m && normalizarCodigo(m[1]) ? `/p/${normalizarCodigo(m[1])}/ativar` : destino);
 }
 
 export async function logoutAction() {
@@ -102,9 +105,12 @@ export async function ativarManualAction(_: Estado, fd: FormData): Promise<Estad
   if (!codigo) redirect("/p/admin");
   const cliente = String(fd.get("cliente") ?? "").trim().slice(0, 200);
   const destino = linkValido(String(fd.get("link") ?? ""));
-  if (!cliente) return { erro: "Informe o nome do cliente." };
+  const link = String(fd.get("link") ?? "");
+  if (!cliente) return { erro: "Informe o nome do cliente.", cliente, link };
   if (!destino) {
     return {
+      cliente,
+      link,
       erro: "Link inválido. Use um link https:// do Google (google.com, g.page, goo.gl, maps.app.goo.gl…).",
     };
   }
